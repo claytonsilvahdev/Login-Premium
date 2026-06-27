@@ -1,0 +1,421 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Inter, Arial, sans-serif;
+  }
+  
+  body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:
+      radial-gradient(circle at top,#1a1a1a,#060606 65%);
+    overflow:hidden;
+    padding:20px;
+  }
+  
+  /* BRILHO DE FUNDO */
+  
+  .bg-glow{
+    position:absolute;
+    width:500px;
+    height:500px;
+    background:
+      radial-gradient(
+        circle,
+        rgba(201,162,39,.12),
+        transparent 70%
+      );
+    filter:blur(80px);
+  }
+  
+  /* CARD */
+  
+  .login-card{
+    width:380px;
+    position:relative;
+  
+    background:
+      rgba(15,15,15,.85);
+  
+    backdrop-filter:blur(14px);
+  
+    border:1px solid
+      rgba(255,255,255,.06);
+  
+    border-radius:30px;
+  
+    overflow:hidden;
+  
+    box-shadow:
+      0 30px 80px rgba(0,0,0,.7);
+  
+    transition:
+      transform .5s ease,
+      box-shadow .5s ease;
+  }
+  
+  .login-card.open{
+    transform:translateY(-8px);
+  }
+  
+  /* ===================== */
+  /* BORDA ANIMADA */
+  /* ===================== */
+  
+  .border-animation span{
+    position:absolute;
+    display:block;
+    z-index:5;
+  }
+  
+  /* TOPO */
+  .top{
+    top:0;
+    left:-35%;
+    width:35%;
+    height:2px;
+  
+    background:
+      linear-gradient(
+        90deg,
+        transparent,
+        #e7c95d,
+        transparent
+      );
+  
+    animation:topRun 8s linear infinite;
+  }
+  
+  /* DIREITA */
+  .right{
+    top:-35%;
+    right:0;
+    width:2px;
+    height:35%;
+  
+    background:
+      linear-gradient(
+        180deg,
+        transparent,
+        #e7c95d,
+        transparent
+      );
+  
+    animation:rightRun 8s linear infinite;
+    animation-delay:2s;
+  }
+  
+  /* BAIXO */
+  .bottom{
+    bottom:0;
+    right:-35%;
+    width:35%;
+    height:2px;
+  
+    background:
+      linear-gradient(
+        270deg,
+        transparent,
+        #e7c95d,
+        transparent
+      );
+  
+    animation:bottomRun 8s linear infinite;
+    animation-delay:4s;
+  }
+  
+  /* ESQUERDA */
+  .left{
+    bottom:-35%;
+    left:0;
+    width:2px;
+    height:35%;
+  
+    background:
+      linear-gradient(
+        0deg,
+        transparent,
+        #e7c95d,
+        transparent
+      );
+  
+    animation:leftRun 8s linear infinite;
+    animation-delay:6s;
+  }
+  
+  @keyframes topRun{
+    to{
+      left:100%;
+    }
+  }
+  
+  @keyframes rightRun{
+    to{
+      top:100%;
+    }
+  }
+  
+  @keyframes bottomRun{
+    to{
+      right:100%;
+    }
+  }
+  
+  @keyframes leftRun{
+    to{
+      bottom:100%;
+    }
+  }
+  
+  /* ===================== */
+  
+  .content{
+    position:relative;
+    z-index:2;
+  }
+  
+  /* TITULO */
+  
+  .login-title{
+    height:95px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  
+    color:#d9b54c;
+  
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:10px;
+  
+    cursor:pointer;
+    user-select:none;
+  
+    transition:.5s;
+  }
+  
+  .login-card.open .login-title{
+    letter-spacing:14px;
+    color:#f0d87b;
+  }
+  
+  /* FORM */
+  
+  .login-form{
+    max-height:0;
+    opacity:0;
+    overflow:hidden;
+  
+    padding:0 30px;
+  
+    transform:
+      translateY(-20px)
+      scale(.98);
+  
+    transition:
+      max-height .7s ease,
+      opacity .5s ease,
+      transform .5s ease,
+      padding .7s ease;
+  }
+  
+  .login-card.open .login-form{
+    max-height:600px;
+    opacity:1;
+  
+    transform:
+      translateY(0)
+      scale(1);
+  
+    padding:0 30px 35px;
+  }
+  
+  /* INPUTS */
+  
+  .input-box{
+    position:relative;
+    margin-top:18px;
+  }
+  
+  .input-box input{
+    width:100%;
+    height:58px;
+  
+    background:#171717;
+  
+    border:1px solid #262626;
+    border-radius:16px;
+  
+    outline:none;
+  
+    color:#fff;
+    font-size:15px;
+  
+    padding-left:50px;
+    padding-right:50px;
+  
+    transition:.3s;
+  }
+  
+  .input-box input:focus{
+    border-color:#d9b54c;
+  
+    box-shadow:
+      0 0 20px
+      rgba(217,181,76,.15);
+  }
+  
+  .icon{
+    position:absolute;
+    left:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#8d8d8d;
+  }
+  
+  .show-pass{
+    position:absolute;
+    right:18px;
+    top:50%;
+    transform:translateY(-50%);
+    color:#8d8d8d;
+    cursor:pointer;
+  }
+  
+  /* ERROS */
+  
+  .error-message{
+    display:block;
+    color:#ff5b5b;
+    margin-top:8px;
+    margin-left:5px;
+    font-size:13px;
+    min-height:18px;
+  }
+  
+  /* LEMBRAR */
+  
+  .remember{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  
+    color:#b1b1b1;
+  
+    margin-top:20px;
+    font-size:14px;
+  }
+  
+  /* LINKS */
+  
+  .links{
+    display:flex;
+    justify-content:space-between;
+    margin-top:22px;
+  }
+  
+  .links a{
+    text-decoration:none;
+    color:#9a9a9a;
+    font-size:13px;
+    transition:.3s;
+  }
+  
+  .links a:hover{
+    color:#e7c95d;
+  }
+  
+  /* BOTÃO */
+  
+  button{
+    width:100%;
+    height:58px;
+  
+    margin-top:30px;
+  
+    border:none;
+    border-radius:16px;
+  
+    background:
+      linear-gradient(
+        135deg,
+        #c89f28,
+        #f0d87b
+      );
+  
+    color:#111;
+    font-weight:700;
+    font-size:15px;
+  
+    cursor:pointer;
+  
+    position:relative;
+    overflow:hidden;
+  
+    transition:.3s;
+  }
+  
+  button:hover{
+    transform:translateY(-2px);
+  }
+  
+  /* BRILHO */
+  
+  button::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-120%;
+    width:60%;
+    height:100%;
+  
+    background:
+      linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.4),
+        transparent
+      );
+  
+    transition:.7s;
+  }
+  
+  button:hover::before{
+    left:140%;
+  }
+  
+  /* LOADER */
+  
+  .loader{
+    display:none;
+    width:20px;
+    height:20px;
+  
+    border:3px solid
+      rgba(0,0,0,.2);
+  
+    border-top-color:#111;
+    border-radius:50%;
+  
+    animation:spin 1s linear infinite;
+  }
+  
+  @keyframes spin{
+    to{
+      transform:rotate(360deg);
+    }
+  }
+  
+  /* RESPONSIVO */
+  
+  @media(max-width:450px){
+  
+    .login-card{
+      width:100%;
+      max-width:380px;
+    }
+  
+  }

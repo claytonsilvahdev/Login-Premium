@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Dark Login Premium</title>
+
+  <!-- Ícones -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  >
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="bg-glow"></div>
+
+  <main class="login-card" id="card">
+
+    <!-- Borda animada -->
+    <div class="border-animation">
+      <span class="top"></span>
+      <span class="right"></span>
+      <span class="bottom"></span>
+      <span class="left"></span>
+    </div>
+
+    <div class="content">
+
+      <!-- Título -->
+      <div class="login-title" id="openLogin">
+        LOGIN
+      </div>
+
+      <!-- Formulário -->
+      <form id="loginForm" class="login-form">
+
+        <!-- Email -->
+        <div class="input-box">
+
+          <i class="fa-solid fa-envelope icon"></i>
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Seu e-mail"
+            autocomplete="email"
+            required
+          >
+
+        </div>
+
+        <small
+          class="error-message"
+          id="emailError"
+        ></small>
+
+        <!-- Senha -->
+        <div class="input-box password-box">
+
+          <i class="fa-solid fa-lock icon"></i>
+
+          <input
+            type="password"
+            id="senha"
+            placeholder="Sua senha"
+            autocomplete="current-password"
+            required
+          >
+
+          <span
+            class="show-pass"
+            id="showPass"
+          >
+            <i class="fa-regular fa-eye"></i>
+          </span>
+
+        </div>
+
+        <small
+          class="error-message"
+          id="senhaError"
+        ></small>
+
+        <!-- Lembrar -->
+        <label class="remember">
+
+          <input
+            type="checkbox"
+            id="remember"
+          >
+
+          <span>
+            Lembrar-me
+          </span>
+
+        </label>
+
+        <!-- Links -->
+        <div class="links">
+
+          <a href="#">
+            Esqueci a senha
+          </a>
+
+          <a href="#">
+            Cadastrar
+          </a>
+
+        </div>
+
+        <!-- Botão -->
+        <button
+          type="submit"
+          id="loginBtn"
+        >
+          <span id="btnText">
+            Entrar
+          </span>
+
+          <span
+            class="loader"
+            id="loader"
+          ></span>
+        </button>
+
+      </form>
+
+    </div>
+
+  </main>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
